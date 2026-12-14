@@ -77,14 +77,19 @@ def main():
         html = re.sub(r"(<table>.*?</table>)", r'<div class="md-table">\1</div>', html, flags=re.S)
         if meta.get("columns", True):
             html = columnize(html)
+        shown = [(m, s) for m, _, s in pages if not m.get("hidden")]
         nav = "".join(
             f'<a href="{"index" if s == "index" else s}.html"{" aria-current=page" if s == slug else ""}>'
-            f'{escape(m.get("nav", m["title"]))}</a>'
-            for m, _, s in pages if not m.get("hidden"))
+            f'<span class="n">{i:02d}</span>{escape(m.get("nav", m["title"]))}</a>'
+            for i, (m, s) in enumerate(shown, 1))
+        num = next((i for i, (_, s) in enumerate(shown, 1) if s == slug), 0)
         toc = md.toc if meta.get("toc", True) and md.toc_tokens else ""
         page = (template
                 .replace("{{title}}", escape(meta["title"]))
                 .replace("{{sub}}", escape(meta.get("sub", "")))
+                .replace("{{jp}}", escape(meta.get("jp", "")))
+                .replace("{{num}}", f"{num:02d}")
+                .replace("{{label}}", escape(meta.get("nav", meta["title"])).upper())
                 .replace("{{hero_class}}", "hero hero-home" if slug == "index" else "hero")
                 .replace("{{nav}}", nav)
                 .replace("{{toc}}", toc)

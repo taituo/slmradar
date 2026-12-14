@@ -1,4 +1,5 @@
 ---
+jp: 作業台
 title: Local Mac
 sub: MacBook M5 Pro with 48 GB unified memory, the main workbench for changing models.
 order: 2

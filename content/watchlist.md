@@ -1,4 +1,5 @@
 ---
+jp: 監視対象
 title: Watchlist
 order: 11
 sub: Unverified claims and licenses that need a closer look.

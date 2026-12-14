@@ -1,4 +1,5 @@
 ---
+jp: 作曲機
 title: ACE Music V1 Flash
 nav: ACE Music Flash
 sub: Local songwriting on a 48 GB M5 Pro — MLX, CLI, web, API, prompts and reproducible experiments

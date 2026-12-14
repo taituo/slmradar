@@ -1,4 +1,5 @@
 ---
+jp: 手法
 title: Methods
 sub: Every way to change a model, grouped by what you train and how.
 order: 5

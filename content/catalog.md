@@ -1,4 +1,5 @@
 ---
+jp: 目録
 title: Catalog
 sub: Every tracked model. Sort, filter, and see where each one trains.
 order: 4

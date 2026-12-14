@@ -1,4 +1,5 @@
 ---
+jp: 小型言語モデル観測
 title: slmradar
 nav: Home
 sub: Open-weight models from 3B to 35B that you can tune and modify yourself. Mac first, then NVIDIA cards and the cloud.

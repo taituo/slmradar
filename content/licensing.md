@@ -1,4 +1,5 @@
 ---
+jp: 許諾
 title: Licensing
 order: 10
 sub: Weight licenses vs. training-data rights.

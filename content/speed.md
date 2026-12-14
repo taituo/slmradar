@@ -1,4 +1,5 @@
 ---
+jp: 速度
 title: Speed
 sub: "How fast will it feel? An honest estimate, plus your own measurements."
 order: 4.5

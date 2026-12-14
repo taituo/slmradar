@@ -1,4 +1,5 @@
 ---
+jp: 手順
 title: Recipes
 sub: "Copy, run, read the diff. Minimal starting points for the Mac."
 order: 3.7

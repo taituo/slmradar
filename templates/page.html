@@ -1,34 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mood="rain">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{title}} · slmradar</title>
 <meta name="description" content="{{sub}}">
-<script>try{var t=localStorage.getItem('slm-theme');if(t)document.documentElement.dataset.theme=t;var l=localStorage.getItem('slm-look');if(l)document.documentElement.dataset.look=l;}catch(e){}</script>
+<meta name="theme-color" content="#07090b">
+<script>try{var m=localStorage.getItem('slm-mood');if(m)document.documentElement.dataset.mood=m;}catch(e){}</script>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/shippori-mincho-b1-800-subset.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 <script src="assets/data.js"></script>
-<script src="assets/js/grain.js" defer></script>
+<script src="assets/js/haze.js" defer></script>
 <script src="assets/js/viz.js" defer></script>
 <script src="assets/js/diagrams.js" defer></script>
 </head>
 <body>
-<canvas class="grain grain-bg" data-res="0.6" aria-hidden="true"></canvas>
+<canvas class="haze" aria-hidden="true"></canvas>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="index.html"><span class="brand-dot"></span>slmradar</a>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>slmradar<span class="brand-jp" lang="ja">観測所</span></a>
     <nav class="nav">{{nav}}</nav>
-    <button class="icon-btn look-toggle" type="button" aria-label="Switch look: solid, glass, pure" title="Look: solid / glass / pure">solid</button>
-    <button class="icon-btn reroll" type="button" aria-label="New background palette" title="New palette">↻</button>
-    <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">☾</button>
+    <button class="mood" type="button" aria-label="Change the sky" title="Change the sky"><span class="mood-jp" lang="ja"></span><span class="mood-en"></span></button>
   </div>
 </header>
 
 <section class="{{hero_class}}">
   <div class="hero-text">
+    <div class="kicker"><span class="kicker-n">{{num}}</span><span class="kicker-bar"></span>{{label}}</div>
     <h1>{{title}}</h1>
     <p>{{sub}}</p>
   </div>
+  <div class="hero-jp" lang="ja" aria-hidden="true">{{jp}}</div>
 </section>
 
 <main class="sheet"><div class="article">
@@ -36,8 +39,8 @@
 </div></main>
 
 <footer class="footer">
-  <div>Maintained by <a href="https://github.com/taituo/slmradar">taituo/slmradar</a> · built {{built}}</div>
-  <div>VRAM numbers are planning estimates. Always verify licenses on the model card. ↻ in the top bar picks a new background palette.</div>
+  <div class="footer-row"><span>slmradar</span><span lang="ja">霧の中の信号</span><span>built {{built}}</span><a href="https://github.com/taituo/slmradar">source</a></div>
+  <div class="footer-note">VRAM numbers are planning estimates. Always verify licenses on the model card. Set in Shippori Mincho B1 and IBM Plex (SIL OFL).</div>
 </footer>
 </body>
 </html>

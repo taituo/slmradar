@@ -11,9 +11,10 @@ data/models.yml       ← the catalog: single source of truth
 data/watchlist.yml    unverified claims + license-caution families
 data/methods.yml      effort/payoff estimates (Tinkering chart)
 data/hardware.yml     memory budgets (Hardware chart)
-content/*.md          articles (front matter: title, sub, order)
+content/*.md          articles (front matter: title, sub, order, nav, jp)
 templates/page.html   page shell
-assets/               theme CSS, grain shader, charts/tables (plain JS + SVG, no deps)
+assets/               theme CSS, dithered city sky (haze.js), charts/tables (plain JS + SVG, no deps),
+                      fonts/ (Shippori Mincho B1 subset + IBM Plex, SIL OFL)
 scripts/build.py      content + data → _site/
 scripts/validate.py   schema/scope check
 recipes/              mlx-lm starter scripts; ace_bench.sh times ACE Music songs via its local API

@@ -1,4 +1,5 @@
 ---
+jp: 図解
 title: Explained
 sub: How each technique works, one picture per idea.
 order: 3.5

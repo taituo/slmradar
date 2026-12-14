@@ -1,4 +1,5 @@
 ---
+jp: 実地検証
 title: Qwen4 on a 48 GB Mac
 nav: Qwen4
 sub: "A launch-day field guide to Qwen4-35B-A3B: SSD Engram offload, MLX and GGUF quants, community-submitted M5 Pro benchmarks, long context and refusal-reduced derivatives."

@@ -1,4 +1,5 @@
 ---
+jp: 研究
 title: Research
 sub: Frontier ideas worth watching. Unverified claims are marked.
 order: 9

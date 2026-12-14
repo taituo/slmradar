@@ -1,4 +1,5 @@
 ---
+jp: 機材
 title: Hardware
 order: 7
 sub: "NVIDIA 12–32 GB cards and cloud GPUs: what fits where."

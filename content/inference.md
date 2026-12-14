@@ -1,4 +1,5 @@
 ---
+jp: 推論
 title: Inference
 order: 8
 sub: Serving options, from laptop to GPU fleet.

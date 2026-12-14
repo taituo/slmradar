@@ -1,4 +1,5 @@
 ---
+jp: 微調整
 title: Fine-tuning
 order: 6
 sub: Which methods are worth the effort, and the minimum loop.
