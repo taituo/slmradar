@@ -14,6 +14,8 @@ Unified memory is shared between the GPU and macOS. By default the GPU gets roug
 sudo sysctl iogpu.wired_limit_mb=40960   # ~40 GB for the GPU; leave the OS some room
 ```
 
+Raising the limit does not add memory: whatever the GPU wires, macOS and your apps lose, and swap starts sooner. Try a smaller quant, shorter context or staged loading first (the [Qwen4](qwen4-m5-pro.html) and [ACE Music](ace-music-flash.html) pages do not rely on this override).
+
 <div data-viz="budgets"></div>
 
 <div data-diagram="unified" data-caption="false"></div>

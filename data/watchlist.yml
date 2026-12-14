@@ -20,6 +20,18 @@ unverified:
   - name: Nanbeige4.3-3B
     reason: "Announced as planned, not released (as of 2026-10-25)."
     checked: 2026-11-24
+  - name: Qwen4-35B-A3B (Apache-2.0, 2026-12-04)
+    reason: "Verified release, but ~56B total with the Engram table, outside the 3–35B schema. Covered as a case study on the Qwen4 page, not in the catalog."
+    checked: 2026-12-14
+  - name: Qwen4-27B
+    reason: "Named in a Transformers code change before the Qwen4-35B-A3B release; no weights seen."
+    checked: 2026-12-14
+  - name: Nemotron 3.5 Lightning (30B, 2026-08)
+    reason: "In size range. Not checked against the model card; NVIDIA models usually use the NVIDIA Open Model License."
+    checked: 2026-12-14
+  - name: Apertus 1.5 8B (Swiss AI, Apache-2.0, 2026-07)
+    reason: "Fully open (data and code) 8B candidate next to OLMo; not yet checked on its model card."
+    checked: 2026-12-14
 
 license_caution:
   - family: Llama 3.x / Llama 4

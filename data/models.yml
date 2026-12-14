@@ -20,8 +20,7 @@
   publisher: Nanbeige LLM Lab (BOSS Zhipin)
   hf: https://huggingface.co/Nanbeige/Nanbeige4.2-3B
   base: https://huggingface.co/Nanbeige/Nanbeige4.2-3B-Base
-  params_total: 4
-  params_active: 3
+  params_total: 4.2
   arch: looped
   modalities: text
   context: 262K
@@ -31,11 +30,12 @@
   vram_lora: 14
   vram_infer: 4
   tags: [agentic, reasoning, small]
-  notes: "3B non-embedding. Looped transformer (22 layers run twice per token). Needs trust_remote_code."
+  notes: "~4.2B total, 3B non-embedding. Looped transformer: 22 layers run twice per token, so each token reads the shared weights twice (not 'active params'). Needs trust_remote_code."
   tooling: {transformers: yes, mlx: partial, llamacpp: 'no', vllm: partial, sglang: partial}
   gotchas:
     - "Needs trust_remote_code in transformers."
-    - "Stock mlx-lm has no 'nanbeige' model type yet (upstream PR pending); community MLX quants ship their own looped class."
+    - "Stock mlx-lm has no 'nanbeige' model type yet (ml-explore/mlx-lm#1597 pending); community MLX quants ship their own looped class."
+    - "Speed estimator assumes one weight read per token; a 2-loop model reads the looped stack twice, so expect roughly half the plotted ceiling."
     - "llama.cpp rejects the architecture; vLLM/SGLang only via forks."
     - "Each loop keeps its own KV cache, so long contexts cost about 2× the KV memory."
   good_for: "compact agentic reasoning; loop-count experiments"
@@ -43,6 +43,7 @@
   checked: 2026-11-24
   sources:
     - https://huggingface.co/papers/2607.22083
+    - https://huggingface.co/Nanbeige/Nanbeige4.2-3B
 
 - id: ministral-3-3b
   name: Ministral 3 3B
@@ -93,20 +94,22 @@
 - id: gemma-4-e4b
   name: Gemma 4 E4B
   publisher: Google DeepMind
-  hf: https://huggingface.co/google
+  hf: https://huggingface.co/google/gemma-4-E4B-it
   params_total: 4
   arch: dense
   modalities: text+image+audio
+  context: 128K
   license: Apache-2.0
   released: 2026-04
   vram_qlora: 8
   vram_lora: 14
   vram_infer: 4
   tags: [edge, audio]
-  notes: "'Effective 4B'. Native audio input."
+  notes: "'Effective 4B' (4.5B effective, 8B with per-layer embeddings: budget memory for 8B). Native audio input."
   status: partial
-  checked: 2026-11-24
+  checked: 2026-12-14
   sources:
+    - https://huggingface.co/google/gemma-4-E4B-it
     - https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/
 
 - id: olmo-3-7b
@@ -178,6 +181,28 @@
   sources:
     - https://huggingface.co/Qwen/Qwen3.5-9B
 
+- id: gemma-4-12b
+  name: Gemma 4 12B
+  publisher: Google DeepMind
+  hf: https://huggingface.co/google/gemma-4-12B-it
+  params_total: 12
+  arch: dense
+  modalities: text+image+audio
+  context: 256K
+  license: Apache-2.0
+  released: 2026-06
+  vram_qlora: 14
+  vram_lora: 30
+  vram_infer: 8
+  tags: [audio, local-first]
+  notes: "Encoder-free 'Unified' multimodal model: image and audio go straight into the decoder, so a LoRA tunes all modalities together. Ships an MTP drafter."
+  status: verified
+  checked: 2026-12-14
+  sources:
+    - https://huggingface.co/google/gemma-4-12B-it
+    - https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemma-4-12b/
+    - https://developers.googleblog.com/gemma-4-12b-the-developer-guide/
+
 - id: ministral-3-14b
   name: Ministral 3 14B
   publisher: Mistral AI
@@ -244,11 +269,12 @@
 - id: gemma-4-26b-a4b
   name: Gemma 4 26B-A4B
   publisher: Google DeepMind
-  hf: https://huggingface.co/google
+  hf: https://huggingface.co/google/gemma-4-26B-A4B-it
   params_total: 26
   params_active: 3.8
   arch: moe
   modalities: text+image
+  context: 256K
   license: Apache-2.0
   released: 2026-04
   vram_qlora: 22
@@ -256,8 +282,9 @@
   vram_infer: 16
   tags: [fast-inference]
   status: partial
-  checked: 2026-11-24
+  checked: 2026-12-14
   sources:
+    - https://huggingface.co/google/gemma-4-26B-A4B-it
     - https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/
 
 - id: qwen3.5-27b
@@ -316,20 +343,22 @@
   arch: hybrid
   modalities: text+image+video
   context: 262K
-  license: Apache-2.0 (confirm on card)
+  license: Apache-2.0
+  released: 2026-08
   vram_qlora: 24
   vram_lora: null
   vram_infer: 17
   tags: [coding, agentic, teacher]
-  notes: "Official repo exists. Release date and license not yet confirmed from first-party source."
+  notes: "Weights released 2026-08-14 under Apache-2.0 (the larger Qwen3.8-2.4T-A95B uses a separate Max licence). Architecture class Qwen3_5ForConditionalGeneration."
   tooling: {transformers: yes, mlx: '?', llamacpp: '?', vllm: '?', sglang: '?'}
   gotchas:
     - "Same hybrid family as Qwen3.5: check mlx-lm / llama.cpp versions before converting."
   good_for: "coding, agentic work, teacher"
-  status: partial
-  checked: 2026-11-24
+  status: verified
+  checked: 2026-12-14
   sources:
     - https://huggingface.co/Qwen/Qwen3.8-27B
+    - https://www.alibabacloud.com/blog/alibaba-unveils-qwen3-8-27b_603463
 
 - id: muse-glimmer-30b
   name: Muse Glimmer 30B
@@ -345,31 +374,35 @@
   vram_lora: null
   vram_infer: 20
   tags: [agentic, local-first]
-  notes: "First Meta open-weights model under Apache 2.0 (not Llama license). Includes ~1.8B vision encoder. Verify exact HF repo id."
-  tooling: {transformers: '?', mlx: '?', llamacpp: '?', vllm: '?', sglang: '?'}
+  notes: "First Meta open-weights model under Apache 2.0 (not Llama license). ~29.6B total incl. vision encoder. Official GGUF (meta-models/Muse-Glimmer-30B-GGUF) and a DFlash drafter (Muse-Glimmer-30B-assistant)."
+  tooling: {transformers: yes, mlx: '?', llamacpp: yes, vllm: likely, sglang: likely}
   good_for: "local agent in a 24–32 GB envelope"
   status: verified
   checked: 2026-11-24
   sources:
+    - https://huggingface.co/meta-models/Muse-Glimmer-30B
+    - https://huggingface.co/blog/muse-glimmer
     - https://venturebeat.com/technology/meta-returns-to-open-source-with-muse-glimmer-an-apache-2-0-licensed-30b-parameter-ai-model-optimized-for-agents-available-now
 
 - id: gemma-4-31b
   name: Gemma 4 31B
   publisher: Google DeepMind
-  hf: https://huggingface.co/google
-  params_total: 31
+  hf: https://huggingface.co/google/gemma-4-31B-it
+  params_total: 30.7
   arch: dense
   modalities: text+image
+  context: 256K
   license: Apache-2.0
   released: 2026-04
   vram_qlora: 26
   vram_lora: null
   vram_infer: 20
   tags: [general]
-  notes: "bf16 weights fit a single 80 GB H100."
+  notes: "bf16 weights fit a single 80 GB H100. Official MTP drafter: google/gemma-4-31B-it-assistant."
   status: partial
-  checked: 2026-11-24
+  checked: 2026-12-14
   sources:
+    - https://huggingface.co/google/gemma-4-31B-it
     - https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/
 
 - id: olmo-3-32b
@@ -451,13 +484,16 @@
   params_active: 3
   arch: moe
   modalities: text+image
-  license: Apache-2.0 (confirm on card)
+  context: 262K
+  license: Apache-2.0
+  released: 2026-04
   vram_qlora: 28
   vram_lora: null
   vram_infer: 21
-  tags: [fast-inference]
-  notes: "Appears in Qwen3.6-27B benchmark tables; repo not yet checked directly."
-  status: partial
-  checked: 2026-11-24
+  tags: [fast-inference, agentic, coding]
+  notes: "First open Qwen3.6 model (2026-04-02). Gated DeltaNet + attention hybrid with 256 experts (8 routed + 1 shared); 'moe' here because the schema has one arch slot."
+  tooling: {transformers: yes, mlx: '?', llamacpp: yes, vllm: yes, sglang: yes}
+  status: verified
+  checked: 2026-12-14
   sources:
-    - https://huggingface.co/Qwen/Qwen3.6-27B
+    - https://huggingface.co/Qwen/Qwen3.6-35B-A3B

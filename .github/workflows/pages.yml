@@ -9,7 +9,8 @@ permissions:
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  # PR builds get their own group so a PR push cannot cancel a main-branch deploy.
+  group: ${{ github.event_name == 'pull_request' && format('pages-pr-{0}', github.ref) || 'pages' }}
   cancel-in-progress: true
 jobs:
   build:
