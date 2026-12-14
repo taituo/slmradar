@@ -30,6 +30,8 @@ The main question for every model here is *where can I actually change it?* The 
 
 <div class="cards" markdown="0">
   <a class="card" href="mac-local.html"><div class="v">Local Mac</div><div class="d">48 GB M5 Pro: memory budget, MLX loop, what fits.</div></a>
+  <a class="card" href="qwen4-m5-pro.html"><div class="v">Qwen4 on the Mac</div><div class="d">Qwen4-35B-A3B on 48 GB: SSD Engram offload, quants, context limits.</div></a>
+  <a class="card" href="ace-music-flash.html"><div class="v">ACE Music Flash</div><div class="d">Local song generation: staged vs streamed on M5 Pro, prompts, API, benchmark plan.</div></a>
   <a class="card" href="tinkering.html"><div class="v">Tinkering</div><div class="d">LoRA, merging, steering, layer surgery, weight edits.</div></a>
   <a class="card" href="explained.html"><div class="v">Explained</div><div class="d">One diagram per technique: LoRA, steering, merging, GRPO and more.</div></a>
   <a class="card" href="recipes.html"><div class="v">Recipes</div><div class="d">First LoRA, probe diffs, blending, steering, plus gotchas.</div></a>

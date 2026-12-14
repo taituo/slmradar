@@ -73,6 +73,8 @@ def main():
         md = markdown.Markdown(extensions=["tables", "fenced_code", "attr_list", "md_in_html", "toc"],
                                extension_configs={"toc": {"permalink": "#", "toc_depth": "2-3"}})
         html = md.convert(body)
+        # Markdown tables scroll inside their own box instead of widening the page on phones.
+        html = re.sub(r"(<table>.*?</table>)", r'<div class="md-table">\1</div>', html, flags=re.S)
         if meta.get("columns", True):
             html = columnize(html)
         nav = "".join(

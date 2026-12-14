@@ -93,6 +93,7 @@ body { background: #111; }
 code { font: .86em var(--mono); background: var(--muted); border: 1px solid var(--border); padding: .08rem .35rem; border-radius: 6px; }
 pre { background: var(--muted); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; overflow-x: auto; line-height: 1.55; }
 pre code { background: none; border: 0; padding: 0; font-size: .85rem; }
+:not(pre) > code { overflow-wrap: anywhere; }
 blockquote, .callout { border: 1px solid var(--border); background: var(--muted); border-radius: var(--radius); padding: .9rem 1.1rem; margin: 1.5rem auto; }
 blockquote p, .callout p { margin: 0; }
 hr { border: 0; border-top: 1px solid var(--border); margin: 3rem auto; max-width: 720px; }
@@ -104,6 +105,9 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 3rem auto; max-widt
 .article td { padding: .6rem .85rem; border-bottom: 1px solid var(--border); vertical-align: top; }
 .article tr:last-child td { border-bottom: 0; }
 .article tbody tr:hover td { background: color-mix(in srgb, var(--muted) 60%, transparent); }
+.md-table { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+.md-table > table { margin: 0; }
+section.block .md-table, .article > .md-table { margin: 1rem 0; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); margin: 1.5rem auto; }
 .table-wrap table { border: 0; border-radius: 0; margin: 0; min-width: 1000px; }
 .table-wrap td { white-space: nowrap; }

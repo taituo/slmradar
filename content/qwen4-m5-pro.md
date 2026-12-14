@@ -1,7 +1,7 @@
 ---
 title: Qwen4 on a 48 GB Mac
 nav: Qwen4
-sub: "A launch-day field guide to Qwen4-35B-A3B: SSD Engram offload, MLX and GGUF quants, real M5 Pro benchmarks, long context and refusal-reduced derivatives."
+sub: "A launch-day field guide to Qwen4-35B-A3B: SSD Engram offload, MLX and GGUF quants, community-submitted M5 Pro benchmarks, long context and refusal-reduced derivatives."
 order: 2.5
 ---
 

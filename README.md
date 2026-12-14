@@ -16,10 +16,11 @@ templates/page.html   page shell
 assets/               theme CSS, grain shader, charts/tables (plain JS + SVG, no deps)
 scripts/build.py      content + data → _site/
 scripts/validate.py   schema/scope check
+recipes/              mlx-lm starter scripts; ace_bench.sh times ACE Music songs via its local API
 src/                  reserved for company tooling
 ```
 
-Charts and tables are filled from the data: put `<div data-viz="fit-scatter"></div>` in any article. Available: `stats`, `fit-scatter`, `fit-matrix`, `timeline`, `quadrant`, `budgets`, `catalog`, `notes`, `watch-unverified`, `watch-license`.
+Charts and tables are filled from the data: put `<div data-viz="fit-scatter"></div>` in any article. Available: `stats`, `fit-scatter`, `fit-matrix`, `timeline`, `quadrant`, `budgets`, `catalog`, `notes`, `tooling`, `gotchas`, `speed`, `edge`, `watch-unverified`, `watch-license`. Diagrams use `data-diagram` (see `assets/js/diagrams.js`).
 
 ## Build locally
 

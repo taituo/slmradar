@@ -15,6 +15,7 @@ order: 4.5
 - MacBook M5 Pro: 307 GB/s. A 9B model in 4-bit reads ~5 GB per token, so the ceiling is ~60 tok/s and real speed is ~30–45.
 - MoE models read only their **active** parameters, which is why a 35B-A3B model can decode faster than a dense 9B.
 - Prefill (reading the prompt) is compute-bound, not bandwidth-bound. Long prompts feel slow on any laptop.
+- Looped models (Nanbeige4.2, ACE Music's LM) run shared layers more than once per token. The chart counts each weight once, so their real ceiling is lower than plotted.
 
 ## Measure it yourself
 
