@@ -19,7 +19,7 @@ Planning estimates for **adapter training at seq 2–4K, batch 1, gradient check
 | LoRA (bf16 base) | ~2 GB | 4–8 GB |
 | Full fine-tune (bf16 + Adam) | ~16 GB | — (cloud only at this size range) |
 
-MoE models: count **total** params for memory, active params for speed.
+For a fully resident MoE, budget for all stored experts. Active parameters describe only part of the compute per token. For inference with limited VRAM, try [CPU expert placement or SSD lookup tables](mac-local.html).
 
 <div data-diagram="unified"></div>
 

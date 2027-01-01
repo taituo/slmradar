@@ -14,7 +14,7 @@
 - name: MacBook M5 Pro
   gb: 48
   usable: 36
-  kind: unified memory; GPU wired limit ~75% by default, raisable via sysctl
+  kind: unified memory, 36 GB example budget for the charts
 - name: L40S (AWS g6e)
   gb: 48
   kind: cloud

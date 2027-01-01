@@ -147,12 +147,12 @@
     },
     unified: {
       title: 'Unified memory vs. a discrete GPU',
-      cap: 'On the Mac, CPU and GPU share one pool of memory, so a 30B model in 4-bit simply fits, with no copying. An NVIDIA card has its own fast VRAM (12–32 GB on consumer cards), and the model must fit there. Spilling over PCIe to system RAM is painfully slow.',
+      cap: 'Apple Silicon shares physical memory across processors. A discrete GPU has dedicated VRAM. Placing selected layers in system RAM can reduce VRAM use at a cost in CPU work and transfers.',
       svg: () => T(130, 26, 'MacBook M5 Pro', 'tb') + R(20, 40, 220, 120, 'b2', 12) + T(130, 64, 'unified memory · 48 GB', 'tb') +
-        R(36, 80, 80, 60, 'b', 8) + T(76, 114, 'CPU', 'tb') + R(144, 80, 80, 60, 'f', 8) + T(184, 114, 'GPU', 'tw') + T(130, 182, 'GPU can use ~36 GB of it', 't') +
+        R(36, 80, 80, 60, 'b', 8) + T(76, 114, 'CPU', 'tb') + R(144, 80, 80, 60, 'f', 8) + T(184, 114, 'GPU', 'tw') + T(130, 182, 'Shared with macOS', 't') +
         T(390, 26, 'PC + NVIDIA', 'tb') + R(280, 40, 100, 120, 'b2', 12) + T(330, 64, 'system RAM', 'tb') + R(295, 80, 70, 60, 'b', 8) + T(330, 114, 'CPU', 'tb') +
         L(380, 100, 410, 100, 'ln dash') + T(395, 92, 'PCIe', 't') +
-        R(410, 40, 100, 120, 'f', 12) + T(460, 94, 'VRAM', 'tw') + T(460, 112, '12–32 GB', 'tw2') + T(395, 182, 'model must fit in VRAM', 't')
+        R(410, 40, 100, 120, 'f', 12) + T(460, 94, 'VRAM', 'tw') + T(460, 112, '12–32 GB', 'tw2') + T(395, 182, 'Layers can use host RAM', 't')
     },
     wsp: {
       title: 'Weight-space programming loop',

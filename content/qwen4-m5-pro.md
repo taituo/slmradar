@@ -19,7 +19,7 @@ Alibaba's Qwen Team released [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-3
 | Main language model | 35B | Mixture of experts (MoE), about 256 experts |
 | Active weights per token | 3–3.8B | Only selected experts and shared weights are evaluated |
 | Per-layer n-gram embedding (PLE / Engram) | 20–20.5B | Lookup table that can be stored on SSD |
-| Multi-token prediction (MTP) | ~2B | Built-in speculative decoding head |
+| Multi-token prediction (MTP) | ~0.86B in the two MLX builds below | Built-in speculative decoding head |
 | Vision encoder | Additional weights | Image/video input |
 | Complete checkpoint | ~56–57B | Counts depend on packaging |
 | Native context | 1,048,576 tokens | Architectural ceiling, not a laptop capacity guarantee |
@@ -32,7 +32,7 @@ Hybrid Gated DeltaNet linear/recurrent layers and sparse attention reduce the gr
 
 MoE reduces computation per generated token, but the selectable experts normally still need to be accessible. The Engram is different: inference only needs particular rows of the lookup table. Supported runtimes can keep that table file-backed and retrieve the relevant parts as necessary.
 
-Reported MLX weight-memory figures:
+For an interactive comparison and a placement checklist, see [Local Mac](mac-local.html). The following oMLX estimates were checked against the [4-bit](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ4e-mtp) and [6-bit](https://huggingface.co/mlx-community/Qwen4-35B-A3B-oQ6e-mtp) cards on January 1, 2027.
 
 | Build | Without SSD offload | With SSD offload | Difference |
 |---|---:|---:|---:|
