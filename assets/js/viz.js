@@ -81,7 +81,7 @@
     for (let v = 0; v <= xMax; v += 6) txt(svg, X(v), H - pad.b + 18, v + 'B', 'axis-label', 'middle');
     txt(svg, (pad.l + W - pad.r) / 2, H - 4, 'Total parameters', 'axis-label', 'middle');
     txt(svg, pad.l - 8, Y(yMax) - 12, 'GB', 'axis-label', 'end');
-    [[12, '12 GB · RTX 3060/4070'], [16, '16 GB · 4080/5080'], [24, '24 GB · 3090/4090'], [32, '32 GB · RTX 5090'], [MAC_USABLE, 'Mac 48 GB (~36 usable)']].forEach(([v, l]) => {
+    [[12, '12 GB · RTX 3060/4070'], [16, '16 GB · 4080/5080'], [24, '24 GB · 3090/4090'], [32, '32 GB · RTX 5090'], [MAC_USABLE, 'Mac 48 GB (36 budget)']].forEach(([v, l]) => {
       el('line', { x1: pad.l, x2: W - pad.r + 6, y1: Y(v), y2: Y(v), class: 'ref' }, svg);
       txt(svg, W - pad.r + 10, Y(v) + 4, l, 'ref-label');
     });
@@ -111,7 +111,7 @@
     const rows = M.slice().sort((a, b) => a.params_total - b.params_total);
     const rh = 26, top = 34, H = top + rows.length * rh + 4;
     const { svg, W } = frame(host, 'What you can train where',
-      'Best adapter method per model and memory budget. Mac uses ~36 GB of the 48 GB unified memory.', H);
+      'Best adapter method per model and memory budget. The Mac estimate assumes a 36 GB model budget.', H);
     const left = Math.min(200, W * .32), cw = (W - left) / TIERS.length;
     const fills = ['transparent', 'var(--seq-1)', 'var(--seq-2)', 'var(--seq-3)'];
     TIERS.forEach(([l], i) => txt(svg, left + cw * i + cw / 2, 18, l, 'axis-label', 'middle'));
@@ -183,7 +183,7 @@
   function budgets(host) {
     const rows = D.hardware || [];
     const rh = 34, top = 6, H = top + rows.length * rh + 26;
-    const { svg, W } = frame(host, 'Memory per device', 'GB available to the model. The Mac bar shows usable (solid) vs. total unified memory.', H);
+    const { svg, W } = frame(host, 'Memory per device', 'Device capacity in GB. The solid Mac bar marks an example budget within shared memory.', H);
     const left = Math.min(190, W * .34), right = 54, max = Math.max(...rows.map(r => r.gb));
     const X = v => left + v / max * (W - left - right);
     [0, 40, 80, 120].filter(v => v <= max).forEach(v => { el('line', { x1: X(v), x2: X(v), y1: top, y2: H - 22, class: 'gridline' }, svg); txt(svg, X(v), H - 6, v + ' GB', 'axis-label', 'middle'); });
@@ -193,7 +193,7 @@
       if (r.usable) el('rect', { x: left, y, width: X(r.gb) - left, height: bh, rx: 4, fill: 'var(--seq-1)' }, svg);
       const bar = el('rect', { x: left, y, width: X(r.usable || r.gb) - left, height: bh, rx: 4, class: 'bar' }, svg);
       txt(svg, X(r.gb) + 6, y + bh / 2 + 4, r.usable ? `${r.usable}/${r.gb}` : r.gb + '', 'label');
-      hover(bar, `<b>${esc(r.name)}</b><br>${r.gb} GB${r.usable ? ` (≈${r.usable} usable)` : ''}<br><span class="m">${esc(r.kind)}</span>`);
+      hover(bar, `<b>${esc(r.name)}</b><br>${r.gb} GB${r.usable ? ` (${r.usable} budget)` : ''}<br><span class="m">${esc(r.kind)}</span>`);
     });
   }
 
@@ -378,4 +378,28 @@
     rr && rr.addEventListener('click', () => document.dispatchEvent(new Event('slm-reroll')));
   }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
+})();
+
+// Publisher estimates in GiB for these two oMLX packages only.
+(() => {
+  const box = document.getElementById('mac-budget');
+  if (!box) return;
+  const output = box.querySelector('output');
+  const inputs = ['mac-total', 'mac-os', 'mac-extra'].map(id => document.getElementById(id));
+  function update() {
+    const [total, os, extra] = inputs.map(el => el.valueAsNumber);
+    if (![total, os, extra].every(Number.isFinite) || total < 1 || os < 0 || extra < 0) {
+      output.textContent = 'Enter a positive capacity and nonnegative reserves.';
+      return;
+    }
+    const weights = box.querySelector('select').value === '4' ? [32.8, 20.9] : [45.4, 28.7];
+    output.textContent = weights.map((gb, i) => {
+      const left = total - os - extra - gb;
+      return (i ? 'SSD lookup' : 'In memory') + ' · ' + Math.abs(left).toFixed(1) +
+        ' GiB ' + (left < 0 ? 'over budget' : 'remaining');
+    }).join('\n');
+  }
+  box.addEventListener('input', update);
+  update();
+  box.hidden = false;
 })();

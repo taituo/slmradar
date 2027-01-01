@@ -247,3 +247,28 @@ ul.tight { margin: .3rem 0 0; padding-left: 1.1rem; } ul.tight li { margin: .15r
 .footer-note { margin-top: .5rem; color: #9a958a; }
 .footer a { color: var(--fg); }
 [id] { scroll-margin-top: 72px; }
+
+#mac-budget:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+#mac-budget label { display: grid; gap: .35rem; font-size: .95rem; }
+#mac-budget :is(input, select) {
+  min-width: 0;
+  font: inherit;
+  color: var(--fg);
+  background: var(--muted);
+  border: 1px solid var(--ring);
+  padding: .5rem;
+}
+#mac-budget output {
+  grid-column: 1 / -1;
+  font: 500 .94rem/1.7 var(--mono);
+  color: var(--accent);
+  white-space: pre-line;
+}

@@ -2,7 +2,7 @@
 jp: 小型言語モデル観測
 title: slmradar
 nav: Home
-sub: Open-weight models from 3B to 35B that you can tune and modify yourself. Mac first, then NVIDIA cards and the cloud.
+sub: Open-weight models from 3B to 35B that you can tune and modify yourself. Explore local inference, video workflows and rented GPUs.
 order: 1
 ---
 
@@ -12,7 +12,7 @@ order: 1
 
 ## Where things fit
 
-The main question for every model here is *where can I actually change it?* The chart puts every catalog model against the memory budgets of a 48 GB MacBook and the common NVIDIA cards.
+The main question for every model here is *where can I actually change it?* The chart puts every catalog model against an example unified memory budget and common NVIDIA cards.
 
 <div data-viz="fit-scatter"></div>
 
@@ -30,9 +30,10 @@ The main question for every model here is *where can I actually change it?* The 
 ## What's in here
 
 <div class="cards" markdown="0">
-  <a class="card" href="mac-local.html"><div class="v">Local Mac</div><div class="d">48 GB M5 Pro: memory budget, MLX loop, what fits.</div></a>
+  <a class="card" href="mac-local.html"><div class="v">Local Mac</div><div class="d">Start on an 8 GB Air or compare SSD offload options.</div></a>
+  <a class="card" href="video.html"><div class="v">Video models</div><div class="d">13 releases, a 12 GB starting point and four Vast.ai profiles.</div></a>
   <a class="card" href="qwen4-m5-pro.html"><div class="v">Qwen4 on the Mac</div><div class="d">Qwen4-35B-A3B on 48 GB: SSD Engram offload, quants, context limits.</div></a>
-  <a class="card" href="ace-music-flash.html"><div class="v">ACE Music Flash</div><div class="d">Local song generation: staged vs streamed on M5 Pro, prompts, API, benchmark plan.</div></a>
+  <a class="card" href="ace-music-flash.html"><div class="v">ACE Music Flash</div><div class="d">Local song generation: staged vs streamed on Apple Silicon, prompts, API, benchmark plan.</div></a>
   <a class="card" href="tinkering.html"><div class="v">Tinkering</div><div class="d">LoRA, merging, steering, layer surgery, weight edits.</div></a>
   <a class="card" href="explained.html"><div class="v">Explained</div><div class="d">One diagram per technique: LoRA, steering, merging, GRPO and more.</div></a>
   <a class="card" href="recipes.html"><div class="v">Recipes</div><div class="d">First LoRA, probe diffs, blending, steering, plus gotchas.</div></a>

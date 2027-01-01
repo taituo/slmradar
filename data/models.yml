@@ -40,7 +40,7 @@
     - "Each loop keeps its own KV cache, so long contexts cost about 2× the KV memory."
   good_for: "compact agentic reasoning; loop-count experiments"
   status: verified
-  checked: 2026-11-24
+  checked: 2027-01-01
   sources:
     - https://huggingface.co/papers/2607.22083
     - https://huggingface.co/Nanbeige/Nanbeige4.2-3B
@@ -48,7 +48,7 @@
 - id: ministral-3-3b
   name: Ministral 3 3B
   publisher: Mistral AI
-  hf: https://huggingface.co/collections/mistralai/ministral-3
+  hf: https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512
   params_total: 3
   arch: dense
   modalities: text+image
@@ -61,8 +61,9 @@
   tags: [small, edge, base-available]
   notes: "Base, Instruct and Reasoning variants."
   status: verified
-  checked: 2026-11-24
+  checked: 2027-01-01
   sources:
+    - https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512
     - https://mistral.ai/news/mistral-3
 
 - id: qwen3.5-4b
@@ -87,8 +88,9 @@
     - "Many community GGUFs; pick one built with a recent llama.cpp release."
   good_for: "general small model; control baseline"
   status: verified
-  checked: 2026-11-24
+  checked: 2027-01-01
   sources:
+    - https://huggingface.co/Qwen/Qwen3.5-4B
     - https://artificialanalysis.ai/articles/qwen3-5-small-models
 
 - id: gemma-4-e4b
@@ -107,7 +109,7 @@
   tags: [edge, audio]
   notes: "'Effective 4B' (4.5B effective, 8B with per-layer embeddings: budget memory for 8B). Native audio input."
   status: partial
-  checked: 2026-12-14
+  checked: 2027-01-01
   sources:
     - https://huggingface.co/google/gemma-4-E4B-it
     - https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/
@@ -130,8 +132,9 @@
   tooling: {transformers: yes, mlx: '?', llamacpp: '?', vllm: '?', sglang: '?'}
   good_for: "research: data, code and intermediate checkpoints are public"
   status: verified
-  checked: 2026-11-24
+  checked: 2027-01-01
   sources:
+    - https://huggingface.co/allenai/Olmo-3-1025-7B
     - https://thenewstack.io/ai2s-olmo-3-pushes-the-envelope-for-open-source-llm-performance/
 
 - id: ministral-3-8b
@@ -150,8 +153,9 @@
   vram_infer: 6
   tags: [base-available]
   status: verified
-  checked: 2026-11-24
+  checked: 2027-01-01
   sources:
+    - https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512
     - https://docs.mistral.ai/models/ministral-3-8b-25-12.md
 
 - id: qwen3.5-9b
@@ -177,7 +181,7 @@
     - "Many community GGUFs; pick one built with a recent llama.cpp release."
   good_for: "cheap specialist; first real LoRA target"
   status: verified
-  checked: 2026-11-24
+  checked: 2027-01-01
   sources:
     - https://huggingface.co/Qwen/Qwen3.5-9B
 
@@ -197,7 +201,7 @@
   tags: [audio, local-first]
   notes: "Encoder-free 'Unified' multimodal model: image and audio go straight into the decoder, so a LoRA tunes all modalities together. Ships an MTP drafter."
   status: verified
-  checked: 2026-12-14
+  checked: 2027-01-01
   sources:
     - https://huggingface.co/google/gemma-4-12B-it
     - https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemma-4-12b/
@@ -218,8 +222,9 @@
   vram_infer: 9
   tags: [base-available]
   status: verified
-  checked: 2026-11-24
+  checked: 2027-01-01
   sources:
+    - https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512
     - https://huggingface.co/collections/mistralai/ministral-3
 
 - id: phi-4-reasoning-plus
@@ -238,7 +243,7 @@
   tags: [reasoning]
   notes: "Older; short context. Kept as MIT-licensed baseline."
   status: partial
-  checked: 2026-11-24
+  checked: 2027-01-01
   sources: []
 
 - id: gpt-oss-20b
@@ -263,7 +268,7 @@
     - "Uses OpenAI's harmony chat format; SFT data must follow it."
   good_for: "reasoning and tool use at low active compute"
   status: partial
-  checked: 2026-11-24
+  checked: 2027-01-01
   sources: []
 
 - id: gemma-4-26b-a4b
@@ -282,7 +287,7 @@
   vram_infer: 16
   tags: [fast-inference]
   status: partial
-  checked: 2026-12-14
+  checked: 2027-01-01
   sources:
     - https://huggingface.co/google/gemma-4-26B-A4B-it
     - https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/
@@ -308,8 +313,9 @@
     - "Hybrid Gated DeltaNet layers: early mlx-lm versions failed with 'model type qwen3_5 not supported'; use a recent mlx-lm."
     - "Many community GGUFs; pick one built with a recent llama.cpp release."
   status: verified
-  checked: 2026-11-24
+  checked: 2027-01-01
   sources:
+    - https://huggingface.co/Qwen/Qwen3.5-27B
     - https://rits.shanghai.nyu.edu/ai/qwen-3-5-medium-series-frontier-ai-that-fits-on-your-gpu/
 
 - id: qwen3.6-27b
@@ -331,8 +337,9 @@
     - "Same hybrid family as Qwen3.5: check mlx-lm / llama.cpp versions before converting."
   good_for: "coding and agentic work"
   status: verified
-  checked: 2026-11-24
+  checked: 2027-01-01
   sources:
+    - https://huggingface.co/Qwen/Qwen3.6-27B
     - https://rits.shanghai.nyu.edu/ai/qwen3-6-27b-a-dense-27b-model-that-beats-a-397b-moe-on-coding
 
 - id: qwen3.8-27b
@@ -355,7 +362,7 @@
     - "Same hybrid family as Qwen3.5: check mlx-lm / llama.cpp versions before converting."
   good_for: "coding, agentic work, teacher"
   status: verified
-  checked: 2026-12-14
+  checked: 2027-01-01
   sources:
     - https://huggingface.co/Qwen/Qwen3.8-27B
     - https://www.alibabacloud.com/blog/alibaba-unveils-qwen3-8-27b_603463
@@ -378,7 +385,7 @@
   tooling: {transformers: yes, mlx: '?', llamacpp: yes, vllm: likely, sglang: likely}
   good_for: "local agent in a 24–32 GB envelope"
   status: verified
-  checked: 2026-11-24
+  checked: 2027-01-01
   sources:
     - https://huggingface.co/meta-models/Muse-Glimmer-30B
     - https://huggingface.co/blog/muse-glimmer
@@ -400,7 +407,7 @@
   tags: [general]
   notes: "bf16 weights fit a single 80 GB H100. Official MTP drafter: google/gemma-4-31B-it-assistant."
   status: partial
-  checked: 2026-12-14
+  checked: 2027-01-01
   sources:
     - https://huggingface.co/google/gemma-4-31B-it
     - https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/
@@ -408,7 +415,7 @@
 - id: olmo-3-32b
   name: OLMo 3 32B
   publisher: Ai2
-  hf: https://huggingface.co/allenai
+  hf: https://huggingface.co/allenai/Olmo-3-1125-32B
   params_total: 32
   arch: dense
   modalities: text
@@ -420,8 +427,9 @@
   vram_infer: 20
   tags: [fully-open, research, base-available]
   status: verified
-  checked: 2026-11-24
+  checked: 2027-01-01
   sources:
+    - https://huggingface.co/allenai/Olmo-3-1125-32B
     - https://thenewstack.io/ai2s-olmo-3-pushes-the-envelope-for-open-source-llm-performance/
 
 - id: nanbeige4.3-33b
@@ -445,8 +453,9 @@
     - "Llama architecture, so mainstream tools should work; not yet verified here."
   good_for: "agentic coding; teacher for small models"
   status: verified
-  checked: 2026-11-24
+  checked: 2027-01-01
   sources:
+    - https://huggingface.co/Nanbeige/Nanbeige4.3-33B
     - https://www.marktechpost.com/2026/10/25/nanbeige-releases-nanbeige4-3-33b-open-agentic-coding-model/
 
 - id: qwen3.5-35b-a3b
@@ -472,8 +481,9 @@
     - "Many community GGUFs; pick one built with a recent llama.cpp release."
   good_for: "fast inference at 3B active; teacher on the Mac"
   status: verified
-  checked: 2026-11-24
+  checked: 2027-01-01
   sources:
+    - https://huggingface.co/Qwen/Qwen3.5-35B-A3B
     - https://rits.shanghai.nyu.edu/ai/qwen-3-5-medium-series-frontier-ai-that-fits-on-your-gpu/
 
 - id: qwen3.6-35b-a3b
@@ -494,6 +504,6 @@
   notes: "First open Qwen3.6 model (2026-04-02). Gated DeltaNet + attention hybrid with 256 experts (8 routed + 1 shared); 'moe' here because the schema has one arch slot."
   tooling: {transformers: yes, mlx: '?', llamacpp: yes, vllm: yes, sglang: yes}
   status: verified
-  checked: 2026-12-14
+  checked: 2027-01-01
   sources:
     - https://huggingface.co/Qwen/Qwen3.6-35B-A3B
