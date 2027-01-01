@@ -11,7 +11,7 @@
 - name: RTX 5090
   gb: 32
   kind: consumer NVIDIA
-- name: MacBook M5 Pro
+- name: Apple Silicon
   gb: 48
   usable: 36
   kind: unified memory, 36 GB example budget for the charts

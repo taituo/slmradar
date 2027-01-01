@@ -25,6 +25,8 @@ For a fully resident MoE, budget for all stored experts. Active parameters descr
 
 <div data-diagram="checkpoint"></div>
 
+For video inference, see the [12 GB workflow and Vast.ai profiles](video.html).
+
 ## Consumer NVIDIA cards (12–32 GB)
 
 | VRAM | Example cards | QLoRA up to | LoRA bf16 up to | Comfortable picks |

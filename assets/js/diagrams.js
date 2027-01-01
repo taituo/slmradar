@@ -148,7 +148,7 @@
     unified: {
       title: 'Unified memory vs. a discrete GPU',
       cap: 'Apple Silicon shares physical memory across processors. A discrete GPU has dedicated VRAM. Placing selected layers in system RAM can reduce VRAM use at a cost in CPU work and transfers.',
-      svg: () => T(130, 26, 'MacBook M5 Pro', 'tb') + R(20, 40, 220, 120, 'b2', 12) + T(130, 64, 'unified memory · 48 GB', 'tb') +
+      svg: () => T(130, 26, 'Apple Silicon', 'tb') + R(20, 40, 220, 120, 'b2', 12) + T(130, 64, 'unified memory · 48 GB', 'tb') +
         R(36, 80, 80, 60, 'b', 8) + T(76, 114, 'CPU', 'tb') + R(144, 80, 80, 60, 'f', 8) + T(184, 114, 'GPU', 'tw') + T(130, 182, 'Shared with macOS', 't') +
         T(390, 26, 'PC + NVIDIA', 'tb') + R(280, 40, 100, 120, 'b2', 12) + T(330, 64, 'system RAM', 'tb') + R(295, 80, 70, 60, 'b', 8) + T(330, 114, 'CPU', 'tb') +
         L(380, 100, 410, 100, 'ln dash') + T(395, 92, 'PCIe', 't') +

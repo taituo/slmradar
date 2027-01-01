@@ -1,11 +1,17 @@
 ---
 jp: 作業台
 title: Local Mac
-sub: MacBook M5 Pro with 48 GB unified memory, the main workbench for changing models.
+sub: Small local models, remote video workflows and SSD offload on Apple Silicon.
 order: 2
 ---
 
-<p class="lead">Can a 48 GB Mac run a 48.7 GB checkpoint? For Qwen4 oQ6e-MTP, the publisher estimates 30.8 GB of weights in memory with SSD N-gram Offload enabled. The rest of the decision depends on your prompt, runtime and other apps.</p>
+<p class="lead">On an 8 GB M1 MacBook Air, start with a small quantized model and a short conversation. For video, use the browser to control a GPU worker and review clips locally.</p>
+
+## A small first run
+
+Try [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B) in a supported 4-bit build. Start with one text request, a 2K context and no vision input. Check memory pressure and swap before trying a larger model. Prefer a preconverted build so conversion does not need to hold the original weights alongside the output.
+
+For [video generation](video.html), send the workflow to a 12 GB RTX 4070 SUPER or a rented GPU over a private connection. Close the local model if the browser and preview start competing for memory.
 
 ## Start with the working set
 
